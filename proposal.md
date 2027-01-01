@@ -5,6 +5,7 @@
 The current Dot Bookstore website is a simple static website built with HTML and CSS. It provides a basic homepage, but the book catalogue needs updating and the website needs better mobile support. Customers also cannot search for books, place orders, or receive notifications when a book becomes available.
 
 The main problems identified in the original client brief and Lighthouse baseline are:
+
 - Slow loading performance, especially on mobile devices.
 - Accessibility issues, including low-contrast text and missing image alt text.
 - Missing features such as book search and a "Notify me" form.
@@ -13,12 +14,14 @@ The main problems identified in the original client brief and Lighthouse baselin
 
 The current GitHub Pages version was tested using Lighthouse on Mobile.
 
-| Category | Score | Finding / Observation | Proposed Action |
-|---|---:|---|---|
-| Performance | 97 | Five long main-thread tasks were detected; the longest reported task was 355ms. | Investigate long tasks and keep JavaScript lightweight. |
-| Accessibility | 100 | No failing accessibility audits were reported. | Maintain semantic HTML, alt text, and keyboard accessibility. |
-| Best Practices | 100 | No failing Best Practices audits were reported. | Continue using secure HTTPS and current web standards. |
-| SEO | 100 | No failing SEO audits were reported. | Maintain page titles, descriptions, and meaningful content. |
+| Category       | Score | Finding / Observation                                                           | Proposed Action                                               |
+| -------------- | ----: | ------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Performance    |    97 | Five long main-thread tasks were detected; the longest reported task was 355ms. | Investigate long tasks and keep JavaScript lightweight.       |
+| Accessibility  |   100 | No failing accessibility audits were reported.                                  | Maintain semantic HTML, alt text, and keyboard accessibility. |
+| Best Practices |   100 | No failing Best Practices audits were reported.                                 | Continue using secure HTTPS and current web standards.        |
+| SEO            |   100 | No failing SEO audits were reported.                                            | Maintain page titles, descriptions, and meaningful content.   |
+
+![Lighthouse scores](images/lighthouse-before.png)
 
 Additional Lighthouse insights included a 494ms critical request path involving the HTML page and CSS file, and a 380ms element render delay for the main heading (h1). These are opportunities for further investigation, not confirmed failing audits.
 
@@ -36,7 +39,7 @@ The project aims to achieve the following measurable goals:
 - **Home page:** A responsive introduction to the bookstore, with navigation and featured books. This page can remain static.
 - **About page:** Information about the bookstore. This page can remain static because its content does not change frequently.
 - **Book catalogue:** A searchable and filterable list of books. It can initially use static JSON data and client-side JavaScript. An API and database can be added later if the catalogue needs frequent updates.
-- **Notify me form:** Customers can submit their email address to request notifications when a book becomes available. This feature requires a backend or a trusted form service to securely store submissions and manage notifications.
+- **Notify me form:** Customers can submit their email address to request notifications when a book becomes available. The form will validate email addresses on both the client and server sides, provide clear feedback for invalid submissions, and prevent duplicate subscriptions using a unique email-and-book combination. A secure backend or trusted form service will store submissions and manage notifications.
 
 A hybrid approach is recommended: keep the frontend lightweight and static where possible, and use a backend service only for features that require data storage and processing.
 
@@ -51,16 +54,19 @@ A hybrid approach is recommended: keep the frontend lightweight and static where
 ## 6. Implementation Plan
 
 **Phase 1 – Foundation and Design**
+
 - Review the existing website and organize its pages.
 - Improve the responsive layout for mobile devices.
 - Fix accessibility issues such as contrast and missing alt text.
 
 **Phase 2 – Catalogue and Features**
+
 - Add an updated book catalogue.
 - Implement search and filtering.
 - Build the Notify me form and connect it to a suitable backend or form service.
 
 **Phase 3 – Testing and Deployment**
+
 - Test the website on mobile and desktop.
 - Run Lighthouse audits and address important findings.
 - Review functionality, accessibility, and performance before deployment.
